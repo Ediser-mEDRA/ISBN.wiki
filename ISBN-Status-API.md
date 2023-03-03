@@ -1,5 +1,6 @@
 # ISBN STATUS API
 API che permette di ottenere lo stato dei codici ISBN acquistati da un Marchio.
+
 Alcune note importanti:
 * se l'editore ha scelto di calcolare autonomamente i codici vanno restituiti solo i codici in lavorazione o registrati, non quelli liberi;
 * se l'editore ha dato l'incarico all'Agenzia ISBN di calcolare i codici vanno restituiti i codici ISBN liberi solamente dei lotti già acquistati;
