@@ -1,37 +1,26 @@
-# VCC FILE STATUS API
-API che permette di ottenere lo stato di lavorazione di una o più richieste inviate al VCC di LIA. Se il file risulta certificato, nella risposta vengono inseriti i codici ONIX e gli EPUB Accessibility Metadata.
+# ISBN STATUS API
+API che permette di ottenere lo stato dei codici ISBN acquistati da un Marchio.
 ## Endpoint
 L'endpoint della API è 
-`https://vcc.libriitalianiaccessibili.it/api/vcc-files/v1/status`
+`https://areariservata.isbn.it/isbn/api/isbn-status`
 ## Autenticazione
-La API è sotto basic authentication. Le credenziali sono le stesse utilizzabili per accedere al VCC. 
+La API è sotto basic authentication. Le credenziali sono le stesse utilizzabili per accedere all'area riservata della Piattaforma ISBN. 
 ## Autorizzazione
-Le regole di autorizzazione sono le stesse in vigore nel VCC, cioè un utente ha visibilità solamente sui prefissi ISBN per i quali è abilitato.
+Le regole di autorizzazione sono le stesse in vigore sulla Piattaforma ISBN, cioè un Marchio ha visibilità solamente sui propri prefissi ISBN.
 ## Metodo
-LA API accetta una HTTP Request GET con uno o più dei parametri indicati nel paragrafo [Parametri](#parametri).
+LA API accetta una HTTP Request GET con i parametri indicati nel paragrafo [Parametri](#parametri).
 ## Parametri
-I parametri accettati della API sono elencati nella tabella seguente. E' possibile specificare uno o più parametri contemporaneamente, che verranno considerati “in AND”, cioè i record restituiti dovranno soddisfare tutti i criteri specificati. L'ordine dei parametri non è significativo.
+L'unico parametro accettato della API è elencato nella tabella seguente. E' necessario .
 
 | Parametro | Tipo | Case sensitive | Matching parziale | Descrizione | Esempi |
 | --- | --- | --- | --- | --- | --- |
-| `senderUsername` | string | SI | NO | username dell'utente che ha sottomesso la richiesta | `senderUsername=LUSEV000000` |
-| `submissionId` | string | SI | NO | id della sottomissione | `submissionId=LVSU0000000` |
-| `requestId` | string | SI | NO | id della richiesta | `requestId=LVRE0000000` |
-| `publisherName` | string | NO | SI | denominazione dell'editore, completa o parziale | `publisherName=Ediser` <br/> `publisherName=Edi` <br/> `publisherName=SER` |
-| `isbnPrefix` | string | SI | NO | prefisso ISBN, con o senza trattini | `isbnPrefix=978-88-99630` <br/> `isbnPrefix=9788899630` |
-| `isbnCodes` | string | SI | NO | lista di codici ISBN, con o senza trattini, separati da virgola. <br/> E' possibile indicare un massimo di 35 codici. | `isbnCodes=978-88-99630-00-3` <br/> `isbnCodes=9788899630003` <br/> `isbnCodes=978-88-99630-00-3,978-88-99630-01-0` <br/> `isbnCodes=9788899630003,9788899630010` |
-| `publicationTitle` | string | NO | SI | titolo della pubblicazione, completo o parziale | `publicationTitle=Tra+editoria` <br/> `publicationTitle=editoria` <br/> `publicationTitle=TRA` |
-| `requestType` | [enum](#request-type) | SI | NO | tipo di richiesta | `requestType=CERTIFICATION` |
-| `requestStatus` | [enum](#request-status) | SI | NO | stato della richiesta | `requestStatus=CLOSED` |
-| `requestPriority` | [enum](#request-priority) | SI | NO | priorità della richiesta | `requestPriority=0` |
-| `requestCreationDate` | [request-date](#request-date-type) | SI | NO | data di creazione della richiesta | `requestCreationDate=2022-04-22` <br/> `requestCreationDate=2022-04-22T09:01:30` <br/> `requestCreationDate=2022-04-22,2022-04-24` <br/> `requestCreationDate=2022-04-22T09:01:30,2022-04-24T23:50:01` |
-| `requestLastModifiedDate` | [request-date](#request-date-type) | SI | NO | data di ultima modifica dello stato della richiesta | `requestLastModifiedDate=2022-04-22` <br/> `requestLastModifiedDate=2022-04-22T09:01:30` <br/> `requestLastModifiedDate=2022-04-22,2022-04-24` <br/> `requestLastModifiedDate=2022-04-22T09:01:30,2022-04-24T23:50:01` |
-| `fileStatus` | [enum](#file-status) | SI | NO | stato di lavorazione del file | `fileStatus=ENDORSED` |
-## Esempi di richieste
+| `prefix` | string | NO | NO | prefisso ISBN, nella forma con trattini | `prefix=978-88-99630` |
+
+## Esempio di richiesta
 Ecco alcuni esempi di richieste:
 - lo stato della richiesta LVRE0000000:
 
-`https://vcc.libriitalianiaccessibili.it/api/vcc-files/v1/status?requestId=LVRE0000000`
+`https://areariservata.isbn.it/isbn/api/isbn-status?prefix=978-88-99630`
 - tutte le richieste di certificazione sottomesse dall'utente LUSEV000000 tra il 22 aprile 2022 e il 24 aprile 2022:
 
 `https://vcc.libriitalianiaccessibili.it/api/vcc-files/v1/status?senderUsername=LUSEV000000&requestType=CERTIFICATION&requestCreationDate=2022-04-22,2022-04-24`
