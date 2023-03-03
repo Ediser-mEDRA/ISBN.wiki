@@ -1,5 +1,10 @@
 # ISBN STATUS API
 API che permette di ottenere lo stato dei codici ISBN acquistati da un Marchio.
+Alcune note importanti:
+* se l'editore ha scelto di calcolare autonomamente i codici vanno restituiti solo i codici in lavorazione o registrati, non quelli liberi;
+* se l'editore ha dato l'incarico all'Agenzia ISBN di calcolare i codici vanno restituiti i codici ISBN liberi solamente dei lotti già acquistati;
+* l'indicizzazione dei titoli avviene durante la notte: è quindi possibile che lo stato dei codici ISBN registrati nelle ultime 24 ore non sia aggiornato.
+
 ## Endpoint
 L'endpoint della API è 
 `https://areariservata.isbn.it/isbn/api/isbn-status`
@@ -28,9 +33,9 @@ Il MIME type della risposta è `application/json`.
 La risposta conterrà 0 o più record, ognuno con i seguenti campi:
 | Campo | Tipo | Può essere nullo | Descrizione | Esempio |
 | --- | --- | --- | --- | --- |
-| isbn | string | NO | codice ISBN (senza trattini) | `9788899630256` |
-| status | [enum](#isbn-status) |  NO | stato del codice ISBN | `REGISTERED` |
-| title | string | SI | titolo della pubblicazione associata al codice ISBN | `Rapporto sullo stato dell'editoria in Italia 2013` |
+| isbn | string | NO | il codice ISBN (senza trattini) | `9788899630256` |
+| status | [enum](#isbn-status) |  NO | lo stato del codice ISBN | `REGISTERED` |
+| title | string | SI | il titolo della pubblicazione (come risulta dalla scheda titolo) | `Rapporto sullo stato dell'editoria in Italia 2013` |
 
 I record vengono restituiti ordinati per `isbn` crescenti.
 
