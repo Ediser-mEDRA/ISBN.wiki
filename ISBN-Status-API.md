@@ -6,24 +6,23 @@ L'endpoint della API è
 ## Autenticazione
 La API è sotto basic authentication. Le credenziali sono le stesse utilizzabili per accedere all'area riservata della Piattaforma ISBN. 
 ## Autorizzazione
-Le regole di autorizzazione sono le stesse in vigore sulla Piattaforma ISBN, cioè un Marchio ha visibilità solamente sui propri prefissi ISBN.
+Le regole di autorizzazione sono le stesse in vigore per la Piattaforma ISBN, cioè un Marchio ha visibilità solamente sui propri prefissi ISBN.
 ## Metodo
-LA API accetta una HTTP Request GET con i parametri indicati nel paragrafo [Parametri](#parametri).
+La API accetta una HTTP Request GET con il parametro indicato nel paragrafo [Parametri](#parametri).
 ## Parametri
-L'unico parametro accettato della API è obbligatorio ed è il seguente.
+L'unico parametro, obbligatorio, accettato della API è:
 
-| Parametro | Tipo | Case sensitive | Matching parziale | Descrizione | Esempi |
+| Parametro | Tipo | Case sensitive | Matching parziale | Descrizione | Esempio |
 | --- | --- | --- | --- | --- | --- |
 | `prefix` | string | NO | NO | prefisso ISBN, nella forma con trattini | `prefix=978-88-99630` |
 
 ## Esempio di richiesta
-Ecco alcuni esempi di richieste:
-- ottenere lo stato di tutti i codici ISBN con prefisso 978-88-99630
+Per ottenere lo stato di tutti i codici ISBN con prefisso 978-88-99630 bisogna interrogare la API nel seguente modo:
 
 `https://areariservata.isbn.it/isbn/api/isbn-status?prefix=978-88-99630`
 
 ## Formato Risposta
-Il formato della risposta è `application/json`.
+Il MIME type della risposta è `application/json`.
 
 ## Risposta
 La risposta conterrà 0 o più record, ognuno con i seguenti campi:
@@ -35,10 +34,10 @@ La risposta conterrà 0 o più record, ognuno con i seguenti campi:
 
 I record vengono restituiti ordinati per `isbn` crescenti.
 
-### Esempio di risposta in json
-La risposta in formato json è composta da un array contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
+### Esempio di risposta
+La risposta è composta da un array json contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
 
-Questo è un esempio di risposta in formato json contenente una due codici ISBN:
+Questo è un esempio di risposta contenente due codici ISBN:
 ```json
 [
 {
@@ -59,14 +58,15 @@ Questo è un esempio di risposta in formato json contenente una due codici ISBN:
 I valori ammessi per il campo `status` sono:
 | Codice | Label | Descrizione |
 | --- | --- | --- |
-| `E_PUB` | EPUB2 | |
-| `E_PUB3` | EPUB3 | |
+| `REGISTERED` | registrato | se il codice ISBN risulta essere stato stato registrato |
+| `ON_WORK` | in lavorazione | se esiste una scheda in lavorazione nella Piattaforma ISBN |
+| `FREE` | libero | se non è in lavorazione né registrato |
 
 ## HTTP Status Code
 I possibili HTTP Status Code della risposta sono:
 | Code | Label | Descrizione |
 | --- | --- | --- |
 | `200` | OK | se la richiesta è stata elaborata |
-| `400` | Bad Request | se la HTTP Request non è valida (es. non viene indicato il parametro prefix o il valore di prefix è senza trattini) |
-| `401` | Unauthorized | se le credenziali non sono corrette oppure l'utente non è associato al prefisso indicato nel parametro prefix |
+| `400` | Bad Request | se la HTTP Request non è valida (es. non viene indicato il parametro `prefix` o il valore di `prefix` è senza trattini) |
+| `401` | Unauthorized | se le credenziali non sono corrette oppure l'utente non è associato al prefisso indicato nel parametro `prefix` |
 | `500` | Internal Server Error | se non è possibile elaborare la HTTP Request a causa di un errore interno della API | 
