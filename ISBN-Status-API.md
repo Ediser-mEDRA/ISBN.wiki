@@ -30,10 +30,10 @@ Per ottenere lo stato di tutti i codici ISBN con prefisso 978-88-99630 bisogna i
 ## Formato Risposta
 Il MIME type della risposta è `application/json`.
 
+## Risposta
 La risposta è composta da un array json contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
 
-## Risposta
-La risposta conterrà 0 o più record, ognuno con i seguenti campi:
+Ogni oggetto json conterrà i seguenti campi:
 | Campo | Tipo | Può essere nullo | Descrizione | Esempio |
 | --- | --- | --- | --- | --- |
 | isbn | string | NO | il codice ISBN (senza trattini) | `9788899630256` |
