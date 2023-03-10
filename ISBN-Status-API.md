@@ -33,7 +33,7 @@ Il MIME type della risposta è `application/json`.
 ## Risposta
 La risposta è composta da un array json contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
 
-Ogni oggetto json è così strutturato:
+Ogni record (oggetto json) contiene i seguenti campi:
 | Campo | Tipo | Può essere nullo | Descrizione | Esempio |
 | --- | --- | --- | --- | --- |
 | isbn | string | NO | il codice ISBN (senza trattini) | `9788899630256` |
