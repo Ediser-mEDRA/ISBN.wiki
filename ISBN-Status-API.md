@@ -8,7 +8,7 @@ Alcune note importanti:
 
 ## Endpoint
 L'endpoint della API è 
-`https://areariservata.isbn.it/isbn/api/isbn-status`
+`https://areariservata.isbn.it/isbn/api/isbn-status`.
 ## Autenticazione
 La API è sotto basic authentication. Le credenziali sono le stesse utilizzabili per accedere all'area riservata della Piattaforma ISBN. 
 ## Autorizzazione
@@ -30,6 +30,8 @@ Per ottenere lo stato di tutti i codici ISBN con prefisso 978-88-99630 bisogna i
 ## Formato Risposta
 Il MIME type della risposta è `application/json`.
 
+La risposta è composta da un array json contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
+
 ## Risposta
 La risposta conterrà 0 o più record, ognuno con i seguenti campi:
 | Campo | Tipo | Può essere nullo | Descrizione | Esempio |
@@ -41,8 +43,6 @@ La risposta conterrà 0 o più record, ognuno con i seguenti campi:
 I record vengono restituiti ordinati per `isbn` crescenti.
 
 ### Esempio di risposta
-La risposta è composta da un array json contenente da 0 a n oggetti, ognuno dei quali rappresenta lo stato di un codice ISBN.
-
 Questo è un esempio di risposta contenente due codici ISBN:
 ```json
 [
