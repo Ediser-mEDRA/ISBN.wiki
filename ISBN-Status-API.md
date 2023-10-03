@@ -39,7 +39,7 @@ Ogni oggetto json (record) è composto dai seguenti campi:
 | isbn | string | NO | il codice ISBN (senza trattini) | `9788899630256` |
 | status | [enum](#isbn-status) |  NO | lo stato del codice ISBN | `REGISTERED` |
 | title | string | SI | il titolo della pubblicazione (come risulta dalla scheda titolo) | `Rapporto sullo stato dell'editoria in Italia 2013` |
-| format | [enum](#formato) |  NO | il formato della pubblicazione | `DIGITAL` |
+| format | [enum](#formati) |  NO | il formato della pubblicazione | `DIGITAL` |
 
 I record vengono restituiti ordinati per `isbn` crescenti.
 
@@ -75,7 +75,7 @@ I valori ammessi per il campo `status` sono:
 I valori ammessi per il campo `format` sono:
 | Codice | Label | Descrizione |
 | --- | --- | --- |
-| `PAPER` | registrato | se la pubblicazione è un libro cartaceo o un audiolibro (supporto fisico) |
+| `PAPER` | cartaceo | se la pubblicazione è un libro cartaceo o un audiolibro (supporto fisico) |
 | `DIGITAL` | digitale | se la pubblicazione è un ebook o un audiolibro (digitale) |
 | `NOT_PROVIDED` | libero |  se il formato della pubblicazione non è disponibile |
 
