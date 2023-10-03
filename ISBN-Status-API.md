@@ -77,7 +77,7 @@ I valori ammessi per il campo `format` sono:
 | --- | --- | --- |
 | `PAPER` | cartaceo | se la pubblicazione è un libro cartaceo o un audiolibro (supporto fisico) |
 | `DIGITAL` | digitale | se la pubblicazione è un ebook o un audiolibro (digitale) |
-| `NOT_PROVIDED` | libero |  se il formato della pubblicazione non è disponibile |
+| `NOT_PROVIDED` | non disponibile | se il formato della pubblicazione non è disponibile |
 
 ## HTTP Status Code
 I possibili HTTP Status Code della risposta sono:
